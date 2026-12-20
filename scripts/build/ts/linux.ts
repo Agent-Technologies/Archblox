@@ -67,7 +67,7 @@ async function main() {
 
 	// App icon
 	const iconSvg = resolve('frontend/src/assets/appleblox.svg');
-	const iconPng = resolve('frontend/src/assets/panel/appleblox.png');
+	const iconPng = resolve('Archblox.png');
 	if (existsSync(iconSvg)) {
 		cpSync(iconSvg, join(distDir, 'appleblox.svg'), { force: true });
 	}
