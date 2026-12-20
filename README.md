@@ -17,3 +17,7 @@ Go to the releases and follow the instructions there.
 # is it AI?
 
 Kind of. Archblox was built with assistance from opencode, not fully. And the original Appleblox was built with assistance from claude. And it was pushed with opencode since we're still learning git.
+
+
+Languages: Typescript, Svelte, Shell
+
