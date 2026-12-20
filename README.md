@@ -12,3 +12,8 @@ Appleblox is a Roblox Bootstrapper for MacOS.
 
 # How do I install Archblox?
 Go to the releases and follow the instructions there.
+
+
+# is it AI?
+
+Kind of. Archblox was built with assistance from opencode, not fully. And the original Appleblox was built with assistance from claude.
