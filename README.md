@@ -19,5 +19,14 @@ Go to the releases and follow the instructions there.
 Kind of. Archblox was built with assistance from opencode, not fully. And the original Appleblox was built with assistance from claude. And it was pushed with opencode since we're still learning git.
 
 
+### Does Archblox work on other distros?
+
+Well... maybe?
+
+Arch Linux is the only distro we're actually targeting. If u have Flatpak installed, it MIGHT work on ur distro.
+
+Emphasis on MIGHT.
+
+
 Languages: Typescript, Svelte, Shell
 
