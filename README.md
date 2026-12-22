@@ -1,3 +1,8 @@
+>[!CAUTION]
+>Known Issue:
+>We are aware of an issue where when u click play, it takes a while to actually launch Roblox. So here's either wait for it to launch, and if it doesn't launch within, like a minute or 2, than try again. We'll fix it next update, which is like the 25th.
+
+
 # Wha da heck is Archblox?
 
 Archblox is a fork of [Appleblox](https://github.com/AppleBlox/appleblox) optimized for Arch linux, which is currently in pre-alpha, and the only setting that has been tested on linux is... The FPS unlocking.. It works.. fine yk!
