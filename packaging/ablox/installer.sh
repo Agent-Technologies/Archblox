@@ -123,31 +123,13 @@ install_deps_arch() {
   fi
 }
 
-install_deps_debian() {
-  local pkgs=(libwebkit2gtk-4.1-0 libgtk-3-0 libgdk-pixbuf-2.0-0 libnotify4 libsecret-1-0 libnss3 xdg-utils flatpak)
-  if ask_yes "Install required dependencies with apt?\n\n${pkgs[*]}"; then
-    as_root apt-get update
-    as_root apt-get install -y "${pkgs[@]}"
-  else
-    warn "Skipped dependency install."
-  fi
-}
-
 install_deps() {
   progress_step "Checking dependencies..."
   if have pacman; then
     install_deps_arch
-  elif have apt-get; then
-    install_deps_debian
-  elif have dnf; then
-    local pkgs=(webkit2gtk4.1 gtk3 gdk-pixbuf2 libnotify libsecret nss xdg-utils flatpak)
-    if ask_yes "Install required dependencies with dnf?\n\n${pkgs[*]}"; then
-      as_root dnf install -y "${pkgs[@]}"
-    else
-      warn "Skipped dependency install."
-    fi
   else
-    warn "Unknown package manager. Make sure WebKitGTK, GTK3, libnotify, libsecret and Flatpak are installed."
+    warn "Archblox is made for Arch Linux (pacman). Dependency auto-install is only supported on Arch."
+    warn "Required packages: webkit2gtk-4.1 gtk3 gdk-pixbuf2 libnotify libsecret nss xdg-utils flatpak"
   fi
 }
 
@@ -202,8 +184,11 @@ Continue?"; then
     as_root cp -f "$prefix/org.origaming.Archblox.desktop" /usr/share/applications/org.origaming.Archblox.desktop
     as_root sed -i "s|^Exec=.*|Exec=$prefix/archblox|" /usr/share/applications/org.origaming.Archblox.desktop || true
     as_root cp -f "$prefix/archblox.png" /usr/share/icons/hicolor/256x256/apps/org.origaming.Archblox.png
+    as_root mkdir -p /usr/share/icons/hicolor/128x128/apps /usr/share/icons/hicolor/512x512/apps
+    [ -f "$prefix/archblox-128.png" ] && as_root cp -f "$prefix/archblox-128.png" /usr/share/icons/hicolor/128x128/apps/org.origaming.Archblox.png || true
+    [ -f "$prefix/archblox-512.png" ] && as_root cp -f "$prefix/archblox-512.png" /usr/share/icons/hicolor/512x512/apps/org.origaming.Archblox.png || true
   else
-    mkdir -p "$prefix" "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/256x256/apps"
+    mkdir -p "$prefix" "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/256x256/apps" "$HOME/.local/share/icons/hicolor/128x128/apps" "$HOME/.local/share/icons/hicolor/512x512/apps"
     cp -r "$PAYLOAD_DIR/." "$prefix/"
     chmod 755 "$prefix/archblox" "$prefix/archblox-bin" || true
     [ -f "$prefix/discordrpc_ablox" ] && chmod 755 "$prefix/discordrpc_ablox" || true
@@ -212,6 +197,16 @@ Continue?"; then
     cp -f "$prefix/org.origaming.Archblox.desktop" "$HOME/.local/share/applications/org.origaming.Archblox.desktop"
     sed -i "s|^Exec=.*|Exec=$prefix/archblox|" "$HOME/.local/share/applications/org.origaming.Archblox.desktop" || true
     cp -f "$prefix/archblox.png" "$HOME/.local/share/icons/hicolor/256x256/apps/org.origaming.Archblox.png"
+  fi
+
+  progress_step "Refreshing desktop/icon caches..."
+  if have update-desktop-database; then
+    if [ "$install_mode" = "system" ]; then as_root update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+    else update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1 || true; fi
+  fi
+  if have gtk-update-icon-cache; then
+    if [ "$install_mode" = "system" ]; then as_root gtk-update-icon-cache -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+    else gtk-update-icon-cache -f "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 || true; fi
   fi
 
   progress_end

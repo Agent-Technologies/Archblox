@@ -28,6 +28,21 @@ if [ -f "$tmp/payload/appleblox.png" ] && [ ! -f "$tmp/payload/archblox.png" ]; 
   cp "$tmp/payload/appleblox.png" "$tmp/payload/archblox.png"
 fi
 
+# generate icon sizes if python/Pillow available
+if command -v python3 >/dev/null 2>&1; then
+  TMP_PAYLOAD="$tmp/payload" python3 - <<'PIMG'
+from PIL import Image
+from pathlib import Path
+import os
+src = Path('Archblox.png')
+if src.exists():
+    im = Image.open(src).convert('RGBA')
+    for sz in (128,256,512):
+        out = Path(os.environ['TMP_PAYLOAD'])/f'archblox-{sz}.png'
+        im.resize((sz,sz), Image.LANCZOS).save(out)
+PIMG
+fi
+
 tar -C "$tmp" -czf "$tmp/payload.tar.gz" payload installer.sh
 
 cat > "$OUT" <<'STUB'
