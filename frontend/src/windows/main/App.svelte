@@ -51,8 +51,8 @@
 					await os.showNotification(
 						isLinux() ? 'Sober Not Found' : 'Roblox Not Found',
 						isLinux()
-							? 'AppleBlox could not find Sober. Install org.vinegarhq.Sober from Flathub or set its location in Behavior settings.'
-							: 'AppleBlox could not find Roblox. Please install Roblox or specify its location in settings.',
+							? 'Archblox could not find Sober. Install org.vinegarhq.Sober from Flathub or set its location in Behavior settings.'
+							: 'Archblox could not find Roblox. Please install Roblox or specify its location in settings.',
 						Icon.WARNING
 					);
 				} catch (err) {

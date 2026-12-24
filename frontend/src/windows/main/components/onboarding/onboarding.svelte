@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Button } from '$lib/components/ui/button';
 	import { Switch } from '$lib/components/ui/switch';
-	import ApplebloxIcon from '@/assets/appleblox.svg';
+	import ApplebloxIcon from '@/assets/archblox.svg';
 	import { events, os } from '@neutralinojs/lib';
 	import {
 		Activity,
@@ -79,13 +79,13 @@
 
 	let steps: OnboardingStep[] = [
 		{
-			title: 'Welcome to AppleBlox',
-			description: "Let's configure AppleBlox to match your preferences. This will only take a moment.",
+			title: 'Welcome to Archblox',
+			description: "Let's configure Archblox to match your preferences. This will only take a moment.",
 			icon: Rocket,
 		},
 		{
 			title: 'Activity Settings',
-			description: 'Configure how AppleBlox connects to your activity.',
+			description: 'Configure how Archblox connects to your activity.',
 			icon: Activity,
 			actions: [
 				{
@@ -113,7 +113,7 @@
 				{
 					type: 'info',
 					label: 'See all your recent Roblox games',
-					description: 'Not just the ones played through AppleBlox',
+					description: 'Not just the ones played through Archblox',
 				},
 				{
 					type: 'info',
@@ -145,15 +145,15 @@
 		},
 		{
 			title: 'Behavior Settings',
-			description: 'Define how AppleBlox interacts with Roblox.',
+			description: 'Define how Archblox interacts with Roblox.',
 			icon: Settings,
 			actions: [
 				{
 					type: 'button',
 					label: isLinux() ? 'Roblox updates are managed by Sober/Flatpak' : 'Enable background Roblox updates',
 					description: isLinux()
-						? 'On Linux, AppleBlox launches Sober. Update Roblox/Sober through Flatpak or your distro tools.'
-						: 'Roblox will automatically get updated in the background, without needing AppleBlox or Roblox to be opened',
+						? 'On Linux, Archblox launches Sober. Update Roblox/Sober through Flatpak or your distro tools.'
+						: 'Roblox will automatically get updated in the background, without needing Archblox or Roblox to be opened',
 					variant: 'default',
 					icon: Rss,
 					action: () => {
@@ -176,8 +176,8 @@
 					type: 'switch',
 					label: 'Delegate Launching',
 					description: isLinux()
-						? 'Make AppleBlox the default roblox:// handler on Linux (links & private server joining)'
-						: 'Launch AppleBlox before Roblox automatically (links & private server joining)',
+						? 'Make Archblox the default roblox:// handler on Linux (links & private server joining)'
+						: 'Launch Archblox before Roblox automatically (links & private server joining)',
 					value: false,
 					settingKey: 'roblox.behavior.delegate',
 				},
@@ -192,8 +192,8 @@
 				},
 				{
 					type: 'switch',
-					label: 'Exit AppleBlox when Roblox closes',
-					description: 'Automatically close AppleBlox when you quit Roblox',
+					label: 'Exit Archblox when Roblox closes',
+					description: 'Automatically close Archblox when you quit Roblox',
 					value: false,
 					settingKey: 'roblox.behavior.close_on_exit',
 				},
@@ -201,7 +201,7 @@
 		},
 		{
 			title: 'Join Our Community',
-			description: 'Get help, share feedback, and stay updated with the latest AppleBlox news.',
+			description: 'Get help, share feedback, and stay updated with the latest Archblox news.',
 			icon: Users,
 			actions: [
 				{
@@ -211,17 +211,17 @@
 					variant: 'default',
 					icon: ExternalLink,
 					action: () => {
-						os.open('https://appleblox.com/discord');
+						os.open('https://archblox.com/discord');
 					},
 				},
 				// {
 				// 	type: 'button',
 				// 	label: 'View Documentation',
-				// 	description: 'Learn more about AppleBlox features and troubleshooting',
+				// 	description: 'Learn more about Archblox features and troubleshooting',
 				// 	variant: 'outline',
 				// 	icon: BookOpen,
 				// 	action: () => {
-				// 		os.open('https://docs.appleblox.com');
+				// 		os.open('https://docs.archblox.com');
 				// 	},
 				// },
 			],
@@ -347,7 +347,7 @@
 							in:fly={{ y: -50, duration: 800, easing: quintOut }}
 							out:fly={{ y: -100, duration: 600, easing: quintOut }}
 						>
-							<img src={ApplebloxIcon} class="h-64 md:h-80 lg:h-96 drop-shadow-2xl" alt="AppleBlox Logo" />
+							<img src={ApplebloxIcon} class="h-64 md:h-80 lg:h-96 drop-shadow-2xl" alt="Archblox Logo" />
 						</div>
 					{/if}
 				</div>

@@ -56,7 +56,7 @@ async function startViteServer(port: number): Promise<ServerInfo> {
 
 async function ensureLinuxBinary() {
 	const arch = process.arch === 'arm64' ? 'arm64' : 'x64';
-	const name = `appleblox-linux_${arch}`;
+	const name = `archblox-linux_${arch}`;
 	const dest = resolve('bin', name);
 	if (existsSync(dest)) return dest;
 	const extracted = resolve('/tmp/neu/extracted', `neutralino-linux_${arch}`);

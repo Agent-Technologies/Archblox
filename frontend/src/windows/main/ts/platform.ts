@@ -5,7 +5,7 @@ export type Platform = 'darwin' | 'linux' | 'windows';
 
 export const SOBER_APP_ID = 'org.vinegarhq.Sober';
 export const SOBER_DESKTOP_ID = 'org.vinegarhq.Sober.desktop';
-export const APP_DESKTOP_ID = 'org.origaming.AppleBlox.desktop';
+export const APP_DESKTOP_ID = 'org.origaming.Archblox.desktop';
 
 /** Returns the current Neutralino host platform normalized to a small set. */
 export function getPlatform(): Platform {
@@ -77,24 +77,24 @@ async function getXdgBase(envVar: string, fallbackSuffix: string): Promise<strin
 	return path.join(await getHomeDir(), fallbackSuffix);
 }
 
-/** Returns the root of the Linux XDG data directory used by AppleBlox. */
+/** Returns the root of the Linux XDG data directory used by Archblox. */
 export async function getLinuxDataDir(): Promise<string> {
-	return path.join(await getXdgBase('XDG_DATA_HOME', '.local/share'), 'appleblox');
+	return path.join(await getXdgBase('XDG_DATA_HOME', '.local/share'), 'archblox');
 }
 
-/** Returns the root of the Linux XDG config directory used by AppleBlox. */
+/** Returns the root of the Linux XDG config directory used by Archblox. */
 export async function getLinuxConfigDir(): Promise<string> {
-	return path.join(await getXdgBase('XDG_CONFIG_HOME', '.config'), 'appleblox');
+	return path.join(await getXdgBase('XDG_CONFIG_HOME', '.config'), 'archblox');
 }
 
-/** Returns the root of the Linux XDG cache directory used by AppleBlox. */
+/** Returns the root of the Linux XDG cache directory used by Archblox. */
 export async function getLinuxCacheDir(): Promise<string> {
-	return path.join(await getXdgBase('XDG_CACHE_HOME', '.cache'), 'appleblox');
+	return path.join(await getXdgBase('XDG_CACHE_HOME', '.cache'), 'archblox');
 }
 
-/** Returns the Linux XDG state/log directory used by AppleBlox. */
+/** Returns the Linux XDG state/log directory used by Archblox. */
 export async function getLinuxLogsDir(): Promise<string> {
-	return path.join(await getXdgBase('XDG_STATE_HOME', '.local/state'), 'appleblox', 'logs');
+	return path.join(await getXdgBase('XDG_STATE_HOME', '.local/state'), 'archblox', 'logs');
 }
 
 /** Root directory of the Sober Flatpak application's persistent data on the host. */
@@ -148,7 +148,7 @@ export async function getSoberApkCandidates(): Promise<string[]> {
 
 let flatpakSandboxCache: boolean | null = null;
 
-/** True when AppleBlox itself is running inside a Flatpak sandbox. */
+/** True when Archblox itself is running inside a Flatpak sandbox. */
 export async function isFlatpakSandbox(): Promise<boolean> {
 	if (flatpakSandboxCache !== null) return flatpakSandboxCache;
 	flatpakSandboxCache = await detectFlatpakSandboxRaw();

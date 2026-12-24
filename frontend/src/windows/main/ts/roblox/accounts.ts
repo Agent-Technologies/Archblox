@@ -44,7 +44,7 @@ async function getAccountsFilePath(): Promise<string> {
 	if (isLinux()) {
 		return path.join(await getConfigDir(), 'accounts.json');
 	}
-	const dataDir = path.join(await os.getPath('data'), 'AppleBlox', 'config');
+	const dataDir = path.join(await os.getPath('data'), 'Archblox', 'config');
 	return path.join(dataDir, 'accounts.json');
 }
 

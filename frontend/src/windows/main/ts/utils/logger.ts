@@ -400,7 +400,7 @@ async function initializeLogPath(): Promise<void> {
 		if (isLinux()) {
 			logsDir = await getLinuxLogsDir();
 		} else {
-			const configPath = path.join(await os.getPath('data'), 'AppleBlox', 'config');
+			const configPath = path.join(await os.getPath('data'), 'Archblox', 'config');
 			logsDir = path.join(path.dirname(configPath), 'logs');
 		}
 		try {

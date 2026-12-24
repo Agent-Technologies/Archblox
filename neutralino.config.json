@@ -1,5 +1,5 @@
 {
-	"applicationId": "ch.origaming.appleblox",
+	"applicationId": "ch.origaming.archblox",
 	"version": "0.9.0",
 	"defaultMode": "window",
 	"documentRoot": "/frontend/dist",
@@ -26,20 +26,20 @@
 	"modes": {
 		"window": {
 			"hidden": false,
-			"title": "AppleBlox",
+			"title": "Archblox",
 			"width": 1150,
 			"height": 720,
 			"minWidth": 400,
 			"minHeight": 200,
 			"exitProcessOnClose": false,
 			"useSavedState": false,
-			"extendUserAgentWith": "AppleBlox",
+			"extendUserAgentWith": "Archblox",
 			"resizable": false,
 			"center": true
 		}
 	},
 	"cli": {
-		"binaryName": "appleblox",
+		"binaryName": "archblox",
 		"resourcesPath": "/frontend/dist",
 		"extensionsPath": "/extensions/",
 		"binaryVersion": "6.3.0",

@@ -70,7 +70,7 @@ interface LaunchHandlers {
 
 async function validateAndCleanup(): Promise<boolean> {
 	if (rbxInstance) {
-		toast.error('An AppleBlox-launched Roblox instance is already running.');
+		toast.error('An Archblox-launched Roblox instance is already running.');
 		return false;
 	}
 	if (bootstrapperProcess) {
@@ -78,14 +78,14 @@ async function validateAndCleanup(): Promise<boolean> {
 		return false;
 	}
 
-	if (await shellFS.exists('/tmp/appleblox_bootstrapper.pid')) {
+	if (await shellFS.exists('/tmp/archblox_bootstrapper.pid')) {
 		try {
-			const oldPid = await shellFS.readFile('/tmp/appleblox_bootstrapper.pid');
+			const oldPid = await shellFS.readFile('/tmp/archblox_bootstrapper.pid');
 			await os.execCommand(`kill ${oldPid.trim()}`);
 		} catch (err) {
 			logger.debug('Could not kill old bootstrapper process:', err);
 		}
-		await shellFS.remove('/tmp/appleblox_bootstrapper.pid');
+		await shellFS.remove('/tmp/archblox_bootstrapper.pid');
 	}
 
 	if (isLinux()) {
@@ -114,7 +114,7 @@ async function validateFlags(showFlagErrorPopup: LaunchHandlers['showFlagErrorPo
 	if (Object.keys(presetFlags.invalidFlags).length > 0 && checkFlags) {
 		await showFlagErrorPopup(
 			'Outdated presets',
-			'Some preset flags are no longer valid. Make sure you are on the latest version of AppleBlox.',
+			'Some preset flags are no longer valid. Make sure you are on the latest version of Archblox.',
 			presetFlags.nameMap.join(', ')
 		);
 	}
@@ -280,7 +280,7 @@ async function setupBootstrapper(): Promise<void> {
 				{ skipStderrCheck: true }
 			);
 
-			await shellFS.writeFile('/tmp/appleblox_bootstrapper.pid', bootstrapperProcess.pid?.toString() || '');
+			await shellFS.writeFile('/tmp/archblox_bootstrapper.pid', bootstrapperProcess.pid?.toString() || '');
 
 			bootstrapperProcess.on('stdOut', (data) => logger.info('[Bootstrapper]', data));
 			bootstrapperProcess.on('stdErr', (data) => logger.error('[Bootstrapper]', data));
@@ -306,7 +306,7 @@ async function setupBootstrapper(): Promise<void> {
 		logger.info(`Spawning transparent_viewer bootstrapper`);
 		bootstrapperProcess = await spawn(viewerPath, viewerArgs, { skipStderrCheck: true });
 
-		await shellFS.writeFile('/tmp/appleblox_bootstrapper.pid', bootstrapperProcess.pid?.toString() || '');
+		await shellFS.writeFile('/tmp/archblox_bootstrapper.pid', bootstrapperProcess.pid?.toString() || '');
 
 		bootstrapperProcess.on('stdOut', (data) => logger.info('[Bootstrapper]', data));
 		bootstrapperProcess.on('stdErr', (data) => logger.error('[Bootstrapper]', data));
@@ -360,8 +360,8 @@ async function cleanupBootstrapper(): Promise<void> {
 			logger.error('Error terminating bootstrapper:', e);
 		}
 		bootstrapperProcess = null;
-		if (await shellFS.exists('/tmp/appleblox_bootstrapper.pid')) {
-			await shellFS.remove('/tmp/appleblox_bootstrapper.pid');
+		if (await shellFS.exists('/tmp/archblox_bootstrapper.pid')) {
+			await shellFS.remove('/tmp/archblox_bootstrapper.pid');
 		}
 	}
 }
@@ -642,7 +642,7 @@ export async function launchRoblox(
 			if (robloxUrl) {
 				const installNotif = new Notification({
 					title: 'Failed to launch',
-					content: 'AppleBlox could not find Roblox. Launch Roblox from the AppleBlox app to resolve this.',
+					content: 'Archblox could not find Roblox. Launch Roblox from the Archblox app to resolve this.',
 					sound: 'hero',
 					timeout: 30,
 				});

@@ -88,7 +88,7 @@
 		.addCategory((category) =>
 			category
 				.setName('Roblox Installation')
-				.setDescription('Configure how AppleBlox detects your Roblox installation')
+				.setDescription('Configure how Archblox detects your Roblox installation')
 				.setId('installation')
 				.addCustom({
 					label: '',
@@ -106,8 +106,8 @@
 				.addSwitch({
 					label: isLinux() ? 'Background updates (managed by Flatpak/Sober)' : 'Background updates',
 					description: isLinux()
-						? 'On Linux, Roblox updates are handled by Sober/Flatpak. AppleBlox does not install a background updater.'
-						: 'Automatically update Roblox without needing AppleBlox or Roblox to opened.',
+						? 'On Linux, Roblox updates are handled by Sober/Flatpak. Archblox does not install a background updater.'
+						: 'Automatically update Roblox without needing Archblox or Roblox to opened.',
 					default: false,
 					id: 'background_updates',
 				})
@@ -115,13 +115,13 @@
 		.addCategory((category) =>
 			category
 				.setName('Bootstrapper Behavior')
-				.setDescription('Control how Roblox launches and how AppleBlox should handle each instance')
+				.setDescription('Control how Roblox launches and how Archblox should handle each instance')
 				.setId('behavior')
 				.addSwitch({
-					label: 'Delegate launching to AppleBlox',
+					label: 'Delegate launching to Archblox',
 					description: isLinux()
-						? 'Make AppleBlox the default roblox:// handler on Linux so links launch through AppleBlox/Sober'
-						: 'Let AppleBlox configure settings before launching Roblox',
+						? 'Make Archblox the default roblox:// handler on Linux so links launch through Archblox/Sober'
+						: 'Let Archblox configure settings before launching Roblox',
 					id: 'delegate',
 					default: false,
 				})
@@ -133,8 +133,8 @@
 					default: false,
 				})
 				.addSwitch({
-					label: 'Exit AppleBlox when Roblox is closed',
-					description: 'Automatically close AppleBlox if the Roblox Desktop app is closed.',
+					label: 'Exit Archblox when Roblox is closed',
+					description: 'Automatically close Archblox if the Roblox Desktop app is closed.',
 					id: 'close_on_exit',
 					default: false,
 				})
@@ -149,7 +149,7 @@
 				.addSeparator({ orientation: 'horizontal' })
 				.addButton({
 					label: 'Create Launch Shortcut',
-					description: 'Create a desktop shortcut that launches Roblox with AppleBlox features',
+					description: 'Create a desktop shortcut that launches Roblox with Archblox features',
 					id: 'create_shortcut_btn',
 					variant: 'default',
 					icon: { component: Play },

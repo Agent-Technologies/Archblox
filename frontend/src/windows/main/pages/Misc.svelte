@@ -34,7 +34,7 @@
 		resetConfirmText = '';
 
 		try {
-			toast.info('Resetting AppleBlox...', { duration: 3000 });
+			toast.info('Resetting Archblox...', { duration: 3000 });
 
 			// 1. Delete keychain credentials
 			try {
@@ -183,7 +183,7 @@
 				}
 				break;
 			case 'open_docs':
-				os.open('https://docs.appleblox.com');
+				os.open('https://docs.archblox.com');
 				break;
 			case 'export_config':
 				exportSettingsPopup = true;
@@ -205,14 +205,14 @@
 				.setId('advanced')
 				.addSwitch({
 					label: 'Notification Sounds',
-					description: 'Enable sound for all AppleBlox notifications',
+					description: 'Enable sound for all Archblox notifications',
 					id: 'notify_all',
 					default: false,
 				})
 				.addSwitch({
 					label: 'Use alternative notifications',
 					description:
-						"Use AppleScript to show AppleBlox's notification. Less detailed, but may work better for some people.",
+						"Use AppleScript to show Archblox's notification. Less detailed, but may work better for some people.",
 					id: 'alternative_notifications',
 					default: false,
 				})
@@ -246,14 +246,14 @@
 				})
 				.addButton({
 					label: 'Documentation',
-					description: 'Open the AppleBlox documentation website',
+					description: 'Open the Archblox documentation website',
 					id: 'open_docs',
 					variant: 'outline',
 					icon: { component: ExternalLink },
 				})
 				.addButton({
-					label: 'AppleBlox Folder',
-					description: 'Open AppleBlox application data folder',
+					label: 'Archblox Folder',
+					description: 'Open Archblox application data folder',
 					id: 'open_folder',
 					variant: 'outline',
 					icon: {
@@ -270,7 +270,7 @@
 					},
 				})
 				.addButton({
-					label: 'Reset AppleBlox',
+					label: 'Reset Archblox',
 					description: 'Remove all app data including keychain, settings, mods, and cache',
 					id: 'reset_all',
 					variant: 'destructive',
@@ -288,7 +288,7 @@
 		<AlertDialog.Header>
 			<AlertDialog.Title>Export settings?</AlertDialog.Title>
 			<AlertDialog.Description
-				>You should only provide your settings when asked to in the AppleBlox Discord server or inside a GitHub issue.
+				>You should only provide your settings when asked to in the Archblox Discord server or inside a GitHub issue.
 				This option should only be used to get support, and not anything else.</AlertDialog.Description
 			>
 		</AlertDialog.Header>
@@ -303,9 +303,9 @@
 <AlertDialog.Root bind:open={resetStep1Open}>
 	<AlertDialog.Content>
 		<AlertDialog.Header>
-			<AlertDialog.Title class="text-destructive">Reset AppleBlox?</AlertDialog.Title>
+			<AlertDialog.Title class="text-destructive">Reset Archblox?</AlertDialog.Title>
 			<AlertDialog.Description>
-				<p class="mb-3">This will permanently delete <strong>all</strong> AppleBlox data:</p>
+				<p class="mb-3">This will permanently delete <strong>all</strong> Archblox data:</p>
 				<ul class="list-disc list-inside space-y-1 text-sm text-muted-foreground mb-3">
 					<li>{isLinux() ? 'Roblox cookies from secure storage' : 'Roblox cookie from the macOS Keychain'}</li>
 					<li>All settings and configuration</li>
@@ -338,7 +338,7 @@
 		<AlertDialog.Header>
 			<AlertDialog.Title class="text-destructive">Final Confirmation</AlertDialog.Title>
 			<AlertDialog.Description>
-				<p class="mb-4">Type <code class="px-1.5 py-0.5 rounded bg-muted font-mono font-bold">RESET</code> below to confirm you want to erase all AppleBlox data.</p>
+				<p class="mb-4">Type <code class="px-1.5 py-0.5 rounded bg-muted font-mono font-bold">RESET</code> below to confirm you want to erase all Archblox data.</p>
 				<Input
 					bind:value={resetConfirmText}
 					placeholder="Type RESET to confirm"

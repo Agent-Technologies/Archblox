@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ApplebloxIcon from '@/assets/appleblox.svg';
+	import ApplebloxIcon from '@/assets/archblox.svg';
 	import GamebananaIcon from '@/assets/panel/gamebanana.png';
 	import { filesystem, os } from '@neutralinojs/lib';
 	import { Book } from 'lucide-svelte';
@@ -23,8 +23,8 @@
 			case 'open_gamebanana':
 				os.open('https://gamebanana.com/games/2879');
 				break;
-			case 'join_appleblox':
-				os.open('https://appleblox.com/discord');
+			case 'join_archblox':
+				os.open('https://archblox.com/discord');
 				break;
 			case 'mods_help':
 				os.open('https://github.com/pizzaboxer/bloxstrap/wiki/Adding-custom-mods');
@@ -101,7 +101,7 @@
 		.addCategory((category) =>
 			category
 				.setName('Built-in')
-				.setDescription('Default AppleBlox modifications')
+				.setDescription('Default Archblox modifications')
 				.setId('builtin')
 				.addFilePicker({
 					label: 'Custom Font',
@@ -128,7 +128,7 @@
 			category
 				.setName('Custom Mods')
 				.setDescription(
-					'To install mods, drag files to the mods folder. Find mods in the AppleBlox discord server or Gamebanana.'
+					'To install mods, drag files to the mods folder. Find mods in the Archblox discord server or Gamebanana.'
 				)
 				.setId('general')
 				.addButton({
@@ -139,9 +139,9 @@
 					icon: { component: Book },
 				})
 				.addButton({
-					label: 'AppleBlox Discord',
-					description: 'Join for AppleBlox support and updates',
-					id: 'join_appleblox',
+					label: 'Archblox Discord',
+					description: 'Join for Archblox support and updates',
+					id: 'join_archblox',
 					variant: 'outline',
 					icon: { src: ApplebloxIcon },
 				})
@@ -178,7 +178,7 @@
 			{
 				name: 'General',
 				description:
-					"Options about Roblox mods. To install mods, simply drag the files and folder you downloaded into AppleBlox's mods folder. To find mods, join the Bloxstrap Discord server. DO NOT ask help about AppleBlox there.",
+					"Options about Roblox mods. To install mods, simply drag the files and folder you downloaded into Archblox's mods folder. To find mods, join the Bloxstrap Discord server. DO NOT ask help about Archblox there.",
 				id: 'general',
 				interactables: [
 					{

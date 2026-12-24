@@ -1,15 +1,15 @@
-# Maintainer: AppleBlox Contributors
-pkgname=appleblox
+# Maintainer: Archblox Contributors
+pkgname=archblox
 pkgver=0.9.0
 pkgrel=1
 pkgdesc="Roblox launcher for macOS and Linux (Sober-based on Linux)"
 arch=('x86_64')
-url="https://github.com/AppleBlox/appleblox"
+url="https://github.com/Archblox/archblox"
 license=('GPL-3.0-only')
 depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'unzip' 'xdg-utils')
 optdepends=(
   'flatpak: required to launch Roblox via Sober'
-  'org.vinegarhq.Sober: Roblox runtime used by AppleBlox on Linux'
+  'org.vinegarhq.Sober: Roblox runtime used by Archblox on Linux'
   'libsecret: secure cookie storage via Secret Service'
   'libnotify: desktop notifications'
 )
@@ -23,18 +23,18 @@ package() {
     return 1
   fi
 
-  install -dm755 "$pkgdir/usr/lib/appleblox" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/scalable/apps"
-  install -Dm755 "$src/appleblox-bin" "$pkgdir/usr/lib/appleblox/appleblox-bin"
-  install -Dm644 "$src/resources.neu" "$pkgdir/usr/lib/appleblox/resources.neu"
-  install -Dm755 "$src/discordrpc_ablox" "$pkgdir/usr/lib/appleblox/discordrpc_ablox"
-  install -Dm644 "$src/appleblox.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/appleblox.svg"
-  install -Dm644 "$src/org.origaming.AppleBlox.desktop" "$pkgdir/usr/share/applications/org.origaming.AppleBlox.desktop"
+  install -dm755 "$pkgdir/usr/lib/archblox" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/scalable/apps"
+  install -Dm755 "$src/archblox-bin" "$pkgdir/usr/lib/archblox/archblox-bin"
+  install -Dm644 "$src/resources.neu" "$pkgdir/usr/lib/archblox/resources.neu"
+  install -Dm755 "$src/discordrpc_ablox" "$pkgdir/usr/lib/archblox/discordrpc_ablox"
+  install -Dm644 "$src/archblox.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/archblox.svg"
+  install -Dm644 "$src/org.origaming.Archblox.desktop" "$pkgdir/usr/share/applications/org.origaming.Archblox.desktop"
 
-  cat > "$pkgdir/usr/bin/appleblox" <<'SH'
+  cat > "$pkgdir/usr/bin/archblox" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
-export PATH="/usr/lib/appleblox:$PATH"
-exec /usr/lib/appleblox/appleblox-bin "$@"
+export PATH="/usr/lib/archblox:$PATH"
+exec /usr/lib/archblox/archblox-bin "$@"
 SH
-  chmod 755 "$pkgdir/usr/bin/appleblox"
+  chmod 755 "$pkgdir/usr/bin/archblox"
 }

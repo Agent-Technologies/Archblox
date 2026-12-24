@@ -170,7 +170,7 @@
 			<DialogTitle>{isLinux() ? 'Install Sober' : 'Download Roblox'}</DialogTitle>
 			<DialogDescription>
 				{isLinux()
-					? 'AppleBlox uses Sober (the Roblox Linux client) on Linux. Install it from Flathub, then relaunch AppleBlox.'
+					? 'Archblox uses Sober (the Roblox Linux client) on Linux. Install it from Flathub, then relaunch Archblox.'
 					: 'Download the latest version of Roblox for macOS'}
 			</DialogDescription>
 		</DialogHeader>
@@ -180,12 +180,12 @@
 				<Card>
 					<CardHeader class="pb-3">
 						<CardTitle class="text-base">Sober on Flatpak</CardTitle>
-						<CardDescription>Required for running Roblox on Linux with AppleBlox.</CardDescription>
+						<CardDescription>Required for running Roblox on Linux with Archblox.</CardDescription>
 					</CardHeader>
 					<CardContent class="space-y-3 text-sm text-muted-foreground">
 						<p>Install with:</p>
 						<pre class="rounded bg-muted p-2 text-xs overflow-x-auto">flatpak install flathub org.vinegarhq.Sober</pre>
-						<p>After installation, sign in to Roblox inside Sober once, then come back to AppleBlox.</p>
+						<p>After installation, sign in to Roblox inside Sober once, then come back to Archblox.</p>
 						<Button
 							on:click={() => {
 								os.open('https://flathub.org/apps/org.vinegarhq.Sober');

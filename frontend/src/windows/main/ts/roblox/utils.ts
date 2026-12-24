@@ -104,15 +104,15 @@ export class RobloxUtils {
 
 			const shortcutPath = path.join(savePath, 'Play Roblox.desktop');
 			const execCommand = (await isFlatpakSandbox())
-				? `flatpak run org.origaming.AppleBlox --deeplink=appleblox://launch`
-				: `appleblox --deeplink=appleblox://launch`;
+				? `flatpak run org.origaming.Archblox --deeplink=archblox://launch`
+				: `archblox --deeplink=archblox://launch`;
 			const desktopEntry = `[Desktop Entry]
 Type=Application
 Version=1.0
 Name=Play Roblox
-Comment=Launch Roblox with AppleBlox
+Comment=Launch Roblox with Archblox
 Exec=${execCommand}
-Icon=appleblox
+Icon=archblox
 Terminal=false
 Categories=Game;
 StartupNotify=true
@@ -176,7 +176,7 @@ StartupNotify=true
 		);
 		await shellFS.writeFile(
 			path.join(savePath, 'Play Roblox.app/Contents/MacOS/launch'),
-			'#!/bin/bash\nopen appleblox://launch'
+			'#!/bin/bash\nopen archblox://launch'
 		);
 		const shortcutPath = path.join(savePath, 'Play Roblox.app');
 		await shellFS.chmod(path.join(shortcutPath, 'Contents/MacOS/launch'), '+x');

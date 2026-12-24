@@ -57,7 +57,7 @@ export class RobloxDelegate {
 			return toggled;
 		}
 		// If it's not active but toggled in settings, retoggle.
-		const cmd = await shell(getUrlschemeBinary(), ['check', 'roblox-player', 'ch.origaming.appleblox'], { skipStderrCheck: true });
+		const cmd = await shell(getUrlschemeBinary(), ['check', 'roblox-player', 'ch.origaming.archblox'], { skipStderrCheck: true });
 		const toggled = cmd.stdOut.includes('true') || cmd.stdErr.includes('true');
 		if (!toggled && retoggle && (await getValue<boolean>('roblox.behavior.delegate')) === true) {
 			await this.toggle(true);
@@ -89,8 +89,8 @@ export class RobloxDelegate {
 		}
 
 		if (delegate) {
-			const toggledPlayer = await setUrlscheme('roblox-player', 'ch.origaming.appleblox');
-			const toggleApp = await setUrlscheme('roblox', 'ch.origaming.appleblox');
+			const toggledPlayer = await setUrlscheme('roblox-player', 'ch.origaming.archblox');
+			const toggleApp = await setUrlscheme('roblox', 'ch.origaming.archblox');
 			if (!toggledPlayer.toggled || !toggleApp.toggled) {
 				toast.error("Couldn't set Roblox's URI");
 				Logger.error("Couldn't set Roblox's URI:", { app: toggleApp, player: toggledPlayer });

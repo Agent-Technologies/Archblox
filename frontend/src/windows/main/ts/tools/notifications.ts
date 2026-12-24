@@ -158,8 +158,8 @@ export class Notification {
 
 			if (isLinux()) {
 				const args = [
-					'--app-name=AppleBlox',
-					'--icon=appleblox',
+					'--app-name=Archblox',
+					'--icon=archblox',
 					...(this.options.timeout
 						? [`--expire-time=${Math.max(0, Math.floor(this.options.timeout * 1000))}`]
 						: []),
@@ -210,7 +210,7 @@ export class Notification {
 				'-title',
 				this.options.title,
 				'-sender',
-				'ch.origaming.appleblox',
+				'ch.origaming.archblox',
 				...(this.options.group ? ['-group', this.options.group] : []),
 				...(this.options.timeout ? ['-timeout', Math.floor(this.options.timeout).toString()] : []),
 				...(this.options.sound ? ['-sound', this.options.sound] : []),

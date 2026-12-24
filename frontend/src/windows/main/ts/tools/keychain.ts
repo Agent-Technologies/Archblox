@@ -9,7 +9,7 @@ import { getConfigDir } from '../utils/paths';
 
 const logger = Logger.withContext('Keychain');
 
-const SERVICE_NAME = 'ch.origaming.appleblox';
+const SERVICE_NAME = 'ch.origaming.archblox';
 
 async function getFallbackCredentialsPath(): Promise<string> {
 	return path.join(await getConfigDir(), 'credentials.json');
@@ -45,7 +45,7 @@ function fallbackKey(account: string, service: string): string {
 
 async function secretToolStore(account: string, credential: string, service: string): Promise<boolean> {
 	try {
-		const proc = await spawn('secret-tool', ['store', '--label', 'AppleBlox', 'service', service, 'account', account], {
+		const proc = await spawn('secret-tool', ['store', '--label', 'Archblox', 'service', service, 'account', account], {
 			skipStderrCheck: true,
 		});
 		const exitPromise = new Promise<boolean>((resolve) => {
@@ -103,7 +103,7 @@ async function secretToolClear(account: string, service: string): Promise<boolea
  * On Linux, honours the Secret Service via secret-tool and falls back to a 0600 file when needed.
  * @param account - The account name (identifier for this credential)
  * @param credential - The credential to store (password, token, etc.)
- * @param service - Optional service name (defaults to AppleBlox)
+ * @param service - Optional service name (defaults to Archblox)
  * @returns true if successful, false otherwise
  */
 export async function storeCredential(account: string, credential: string, service: string = SERVICE_NAME): Promise<boolean> {
@@ -173,7 +173,7 @@ export async function storeCredential(account: string, credential: string, servi
 /**
  * Retrieve a credential from the system keyring.
  * @param account - The account name (identifier for this credential)
- * @param service - Optional service name (defaults to AppleBlox)
+ * @param service - Optional service name (defaults to Archblox)
  * @returns The credential if found, null otherwise
  */
 export async function retrieveCredential(account: string, service: string = SERVICE_NAME): Promise<string | null> {
@@ -205,7 +205,7 @@ export async function retrieveCredential(account: string, service: string = SERV
 /**
  * Delete a credential from the system keyring.
  * @param account - The account name (identifier for this credential)
- * @param service - Optional service name (defaults to AppleBlox)
+ * @param service - Optional service name (defaults to Archblox)
  * @returns true if successful or not found, false on error
  */
 export async function deleteCredential(account: string, service: string = SERVICE_NAME): Promise<boolean> {
@@ -248,7 +248,7 @@ export async function deleteCredential(account: string, service: string = SERVIC
 /**
  * Check if a credential exists in the system keyring.
  * @param account - The account name (identifier for this credential)
- * @param service - Optional service name (defaults to AppleBlox)
+ * @param service - Optional service name (defaults to Archblox)
  * @returns true if exists, false otherwise
  */
 export async function hasCredential(account: string, service: string = SERVICE_NAME): Promise<boolean> {

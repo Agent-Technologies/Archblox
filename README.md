@@ -5,7 +5,7 @@
 
 # Wha da heck is Archblox?
 
-Archblox is a fork of [Appleblox](https://github.com/AppleBlox/appleblox) optimized for Arch linux, which is currently in pre-alpha, and the only setting that has been tested on linux is... The FPS unlocking.. It works.. fine yk!
+Archblox is a fork of [Appleblox](https://github.com/Archblox/archblox) optimized for Arch linux, which is currently in pre-alpha, and the only setting that has been tested on linux is... The FPS unlocking.. It works.. fine yk!
 if u wanna help us test Archblox, PLEASE let me know. We would love for you to.
 
 Email agentxco2@protonmail.com if you would like to test Archblox!

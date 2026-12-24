@@ -16,7 +16,7 @@ export class RobloxUpdates {
 		const running =
 			(
 				await shell(
-					`launchctl print "gui/$(id -u)/ch.origaming.appleblox.roblox-updater" &>/dev/null && echo "true" || echo "false"`,
+					`launchctl print "gui/$(id -u)/ch.origaming.archblox.roblox-updater" &>/dev/null && echo "true" || echo "false"`,
 					[],
 					{ completeCommand: true, skipStderrCheck: true }
 				)

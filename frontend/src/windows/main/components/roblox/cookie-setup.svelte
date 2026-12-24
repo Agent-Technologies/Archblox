@@ -311,7 +311,7 @@
 	}
 
 	function openCookieGuide() {
-		os.open('https://github.com/AppleBlox/AppleBlox/wiki/How-to-Get-Your-Roblox-Cookie');
+		os.open('https://github.com/Archblox/Archblox/wiki/How-to-Get-Your-Roblox-Cookie');
 	}
 
 	function sourceLabel(source: AccountInfo['source']): string {
@@ -508,7 +508,7 @@
 						Security Notice
 					</p>
 					<ul class="mt-2 space-y-1 text-muted-foreground">
-						<li>{isLinux() ? 'Your cookie is stored in your desktop keyring when available, or locally in the AppleBlox config directory with restricted permissions' : 'Your cookie is stored in macOS Keychain (encrypted)'}</li>
+						<li>{isLinux() ? 'Your cookie is stored in your desktop keyring when available, or locally in the Archblox config directory with restricted permissions' : 'Your cookie is stored in macOS Keychain (encrypted)'}</li>
 						<li>It's never sent anywhere except Roblox.com</li>
 						<li>Never share your cookie with anyone</li>
 					</ul>
@@ -554,10 +554,10 @@
 			</AlertDialog.Title>
 			<AlertDialog.Description class="text-left space-y-2">
 				<p>
-					AppleBlox needs to access your Roblox cookies stored in its own secure storage entry. It will <strong>only</strong> access
-					credentials that AppleBlox itself created — not your passwords or other applications' data.
+					Archblox needs to access your Roblox cookies stored in its own secure storage entry. It will <strong>only</strong> access
+					credentials that Archblox itself created — not your passwords or other applications' data.
 				</p>
-				<p class="text-sm text-muted-foreground">{isLinux() ? 'On Linux, AppleBlox uses the Secret Service keyring when available and falls back to a local protected file.' : 'macOS may ask you to confirm this access.'}</p>
+				<p class="text-sm text-muted-foreground">{isLinux() ? 'On Linux, Archblox uses the Secret Service keyring when available and falls back to a local protected file.' : 'macOS may ask you to confirm this access.'}</p>
 			</AlertDialog.Description>
 		</AlertDialog.Header>
 		<AlertDialog.Footer>

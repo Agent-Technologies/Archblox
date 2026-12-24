@@ -23,7 +23,7 @@ import {
 const logger = Logger.withContext('Mods');
 
 export class RobloxMods {
-	/** Load mods from the AppleBlox/mods folder */
+	/** Load mods from the Archblox/mods folder */
 	static async loadMods(): Promise<{ filename: string; path: string; state: boolean }[]> {
 		const modsFolder = await getModsDir();
 		if (!(await shellFS.exists(modsFolder))) return [];

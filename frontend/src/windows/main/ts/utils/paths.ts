@@ -36,11 +36,11 @@ export async function initializeDataDirectory(): Promise<void> {
 }
 
 /**
- * Get the base data directory for AppleBlox.
+ * Get the base data directory for Archblox.
  * Returns the configured test directory or the default user data directory.
  * On Linux this follows the XDG Base Directory specification.
  *
- * @returns The absolute path to the AppleBlox data directory
+ * @returns The absolute path to the Archblox data directory
  */
 export async function getDataDir(): Promise<string> {
 	if (dataDirectoryOverride) {
@@ -50,7 +50,7 @@ export async function getDataDir(): Promise<string> {
 		return getLinuxDataDir();
 	}
 	const home = await os.getEnv('HOME');
-	return path.join(home, 'Library/Application Support/AppleBlox');
+	return path.join(home, 'Library/Application Support/Archblox');
 }
 
 /**

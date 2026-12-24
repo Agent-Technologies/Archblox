@@ -1,0 +1,50 @@
+app-id: org.origaming.Archblox
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: archblox
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --filesystem=home
+  - --filesystem=xdg-config
+  - --filesystem=xdg-data
+  - --filesystem=xdg-cache
+  - --filesystem=~/.var/app/org.vinegarhq.Sober
+  # Needed to launch/manage the host Sober Flatpak and query desktop handlers.
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+modules:
+  - name: archblox
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 archblox-bin /app/lib/archblox/archblox-bin
+      - install -Dm644 resources.neu /app/lib/archblox/resources.neu
+      - install -Dm755 discordrpc_ablox /app/lib/archblox/discordrpc_ablox
+      - install -Dm644 archblox.png /app/share/icons/hicolor/256x256/apps/org.origaming.Archblox.png
+      - install -Dm644 org.origaming.Archblox.desktop /app/share/applications/org.origaming.Archblox.desktop
+      - install -Dm644 org.origaming.Archblox.metainfo.xml /app/share/metainfo/org.origaming.Archblox.metainfo.xml
+      - install -Dm755 archblox /app/bin/archblox
+    sources:
+      - type: file
+        path: ../../dist/linux_x64/archblox-bin
+      - type: file
+        path: ../../dist/linux_x64/resources.neu
+      - type: file
+        path: ../../dist/linux_x64/discordrpc_ablox
+      - type: file
+        path: ../../dist/linux_x64/archblox.png
+      - type: file
+        path: ../../dist/linux_x64/org.origaming.Archblox.desktop
+      - type: file
+        path: org.origaming.Archblox.metainfo.xml
+      - type: script
+        dest-filename: archblox
+        commands:
+          - export PATH="/app/lib/archblox:$PATH"
+          - exec /app/lib/archblox/archblox-bin "$@"

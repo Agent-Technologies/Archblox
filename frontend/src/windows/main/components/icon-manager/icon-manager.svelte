@@ -262,7 +262,7 @@
 			}
 		} catch (error) {
 			Logger.error('Failed to apply icon:', error);
-			toast.error('Failed to apply icon. Make sure AppleBlox has write permissions.');
+			toast.error('Failed to apply icon. Make sure Archblox has write permissions.');
 		}
 	}
 
@@ -342,7 +342,7 @@
 	<div class="flex items-center justify-between">
 		<div>
 			<h3 class="text-lg font-semibold">App Icon Library</h3>
-			<p class="text-sm text-muted-foreground">Customize your AppleBlox app icon</p>
+			<p class="text-sm text-muted-foreground">Customize your Archblox app icon</p>
 		</div>
 		<Button variant="outline" size="sm" on:click={uploadIcon} disabled={!isProductionMode()}>
 			<Upload class="mr-2 h-4 w-4" />
@@ -355,13 +355,13 @@
 			<AlertDescription>
 				<strong>Linux note:</strong> App icon replacement is currently a macOS-only feature because it patches the
 				<code>.app</code> bundle icon. On Linux, use your desktop environment's application icon settings for the
-				AppleBlox launcher.
+				Archblox launcher.
 			</AlertDescription>
 		</Alert>
 	{:else if !isProductionMode()}
 		<Alert>
 			<AlertDescription>
-				<strong>Dev Mode:</strong> Icon customization is only available when running AppleBlox from the built app bundle.
+				<strong>Dev Mode:</strong> Icon customization is only available when running Archblox from the built app bundle.
 				To use this feature, build the app with <code>bun run build</code> and run the built application.
 			</AlertDescription>
 		</Alert>

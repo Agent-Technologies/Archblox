@@ -123,9 +123,9 @@
 		<h3 class="font-bold text-foreground text-lg">Installation Path</h3>
 		<p class="text-[13px] text-foreground opacity-85 mt-1">
 			{#if isLinux()}
-				AppleBlox uses the Sober Flatpak installation on Linux. You can override the detected Sober data folder if needed.
+				Archblox uses the Sober Flatpak installation on Linux. You can override the detected Sober data folder if needed.
 			{:else}
-				AppleBlox automatically searches your entire Mac for Roblox using Spotlight. You can override this by manually
+				Archblox automatically searches your entire Mac for Roblox using Spotlight. You can override this by manually
 				selecting a path.
 			{/if}
 		</p>

@@ -2,8 +2,8 @@ import { $ } from 'bun';
 import { chmodSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Signale } from 'signale';
-import neuConfig from '@root/neutralino.config.json';
-import { version } from '@root/package.json';
+import neuConfig from '../../../neutralino.config.json';
+import { version } from '../../../package.json';
 import { buildViteAndNeu } from './utils';
 
 type LinuxArch = 'x64' | 'arm64' | 'armhf';
@@ -30,7 +30,7 @@ async function main() {
 	];
 	const neuResources = resolve('dist', neuConfig.cli.binaryName, 'resources.neu');
 
-	logger.info(`Building AppleBlox Linux bundle (${arch})`);
+	logger.info(`Building Archblox Linux bundle (${arch})`);
 
 	if (!process.argv.includes('--no-clean')) {
 		rmSync(resolve('.tmpbuild'), { recursive: true, force: true });
@@ -52,8 +52,8 @@ async function main() {
 		);
 	}
 
-	cpSync(neuDistBinary, join(distDir, 'appleblox-bin'), { force: true });
-	chmodSync(join(distDir, 'appleblox-bin'), 0o755);
+	cpSync(neuDistBinary, join(distDir, 'archblox-bin'), { force: true });
+	chmodSync(join(distDir, 'archblox-bin'), 0o755);
 	cpSync(neuResources, join(distDir, 'resources.neu'), { force: true });
 
 	// Bundle runtime sidecar(s)
@@ -66,39 +66,39 @@ async function main() {
 	}
 
 	// App icon
-	const iconSvg = resolve('frontend/src/assets/appleblox.svg');
+	const iconSvg = resolve('frontend/src/assets/archblox.svg');
 	const iconPng = resolve('Archblox.png');
 	if (existsSync(iconSvg)) {
-		cpSync(iconSvg, join(distDir, 'appleblox.svg'), { force: true });
+		cpSync(iconSvg, join(distDir, 'archblox.svg'), { force: true });
 	}
 	if (existsSync(iconPng)) {
-		cpSync(iconPng, join(distDir, 'appleblox.png'), { force: true });
+		cpSync(iconPng, join(distDir, 'archblox.png'), { force: true });
 	}
 
 	// Desktop launcher
 	const desktop = `[Desktop Entry]
 Type=Application
 Version=1.0
-Name=AppleBlox
+Name=Archblox
 Comment=Roblox launcher for macOS and Linux
-Exec=appleblox %U
-Icon=org.origaming.AppleBlox
+Exec=archblox %U
+Icon=org.origaming.Archblox
 Terminal=false
 Categories=Game;Utility;
 StartupNotify=true
 MimeType=x-scheme-handler/roblox-player;x-scheme-handler/roblox;
 `;
-	writeFileSync(join(distDir, 'org.origaming.AppleBlox.desktop'), desktop);
+	writeFileSync(join(distDir, 'org.origaming.Archblox.desktop'), desktop);
 
 	// Convenience launcher script for non-Flatpak installs
 	const launcher = `#!/usr/bin/env bash
 set -euo pipefail
 HERE="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd)"
 export PATH="$HERE:$PATH"
-exec "$HERE/appleblox-bin" "$@"
+exec "$HERE/archblox-bin" "$@"
 `;
-	writeFileSync(join(distDir, 'appleblox'), launcher);
-	chmodSync(join(distDir, 'appleblox'), 0o755);
+	writeFileSync(join(distDir, 'archblox'), launcher);
+	chmodSync(join(distDir, 'archblox'), 0o755);
 
 	writeFileSync(join(distDir, 'VERSION'), `${version}\n`);
 	logger.success(`Linux bundle ready: ${distDir}`);

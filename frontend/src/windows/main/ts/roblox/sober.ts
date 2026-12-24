@@ -116,7 +116,7 @@ export async function readSoberConfig(): Promise<Record<string, any>> {
 async function writeFileAtomically(targetPath: string, content: string): Promise<void> {
 	const dir = path.dirname(targetPath);
 	await shellFS.createDirectory(dir);
-	const tempPath = `${targetPath}.appleblox-${Date.now()}.tmp`;
+	const tempPath = `${targetPath}.archblox-${Date.now()}.tmp`;
 	await filesystem.writeFile(tempPath, content);
 	try {
 		await shellFS.move(tempPath, targetPath);
@@ -168,7 +168,7 @@ export async function updateSoberConfig(mutator: (config: Record<string, any>) =
 	return configPath;
 }
 
-/** Writes AppleBlox's FastFlags into Sober's config.json. */
+/** Writes Archblox's FastFlags into Sober's config.json. */
 export async function writeSoberFFlags(flags: Record<string, any>): Promise<string> {
 	const configPath = await updateSoberConfig((config) => {
 		config.fflags = { ...flags };
@@ -177,7 +177,7 @@ export async function writeSoberFFlags(flags: Record<string, any>): Promise<stri
 	return configPath;
 }
 
-/** Removes AppleBlox-managed FastFlags from Sober's config.json. */
+/** Removes Archblox-managed FastFlags from Sober's config.json. */
 export async function clearSoberFFlags(): Promise<string> {
 	return updateSoberConfig((config) => {
 		config.fflags = {};
@@ -375,7 +375,7 @@ async function copyBinaryFile(sourcePath: string, destinationPath: string): Prom
 
 /**
  * Applies a set of files into Sober's asset_overlay directory while tracking originals.
- * Existing overlay files are backed up under AppleBlox's cache so restoration is lossless.
+ * Existing overlay files are backed up under Archblox's cache so restoration is lossless.
  */
 export async function applyOverlayFiles(
 	feature: string,

@@ -7,7 +7,7 @@ export interface HostCommand {
 }
 
 /**
- * Resolves a command so it runs on the host when AppleBlox is sandboxed by Flatpak.
+ * Resolves a command so it runs on the host when Archblox is sandboxed by Flatpak.
  * Commands like flatpak, xdg-mime, notify-send and unzip must target the host session.
  */
 export async function hostCommand(command: string, args: (string | number)[] = []): Promise<HostCommand> {

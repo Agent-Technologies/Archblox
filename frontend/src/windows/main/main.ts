@@ -20,7 +20,7 @@ import { focusWindow, setWindowVisibility } from './ts/window';
 import { extractBundledIcons } from './ts/utils/bundled-icons';
 import { isLinux } from './ts/platform';
 
-const COMMAND_FILE = '/tmp/appleblox-bootstrap-command';
+const COMMAND_FILE = '/tmp/archblox-bootstrap-command';
 let lastCommandTimestamp = 0;
 
 async function handleBootstrapCommand(command: string) {
@@ -116,7 +116,7 @@ async function quit() {
 	if (isLinux() || getMode() === 'dev') {
 		await neuApp.exit(0);
 	} else {
-		shell(`osascript -e 'tell application id "ch.origaming.appleblox" to quit'`, [], { completeCommand: true });
+		shell(`osascript -e 'tell application id "ch.origaming.archblox" to quit'`, [], { completeCommand: true });
 	}
 }
 
@@ -154,7 +154,7 @@ events.on('ready', async () => {
 		let deeplinkLogger = Logger.withContext('deeplink');
 		try {
 			Logger.info(`Deeplink: Initiating Roblox launch with URL: ${url}`);
-			if (url === 'appleblox://launch') {
+			if (url === 'archblox://launch') {
 				url = 'roblox-player:';
 			}
 			setTimeout(async () => {
@@ -171,7 +171,7 @@ events.on('ready', async () => {
 						url,
 						false
 					);
-					// AppleBlox will stay running in the background to manage Roblox process / RPC
+					// Archblox will stay running in the background to manage Roblox process / RPC
 					// Main UI never loaded.
 				} catch (error) {
 					const errorMessage = `Critical error during deeplink launch: ${error instanceof Error ? error.message : String(error)}`;

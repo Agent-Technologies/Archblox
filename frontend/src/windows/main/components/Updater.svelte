@@ -24,7 +24,7 @@
 			toast.error('Could not connect to internet');
 			return;
 		}
-		const response = await Curl.get('https://api.github.com/repos/AppleBlox/appleblox/releases');
+		const response = await Curl.get('https://api.github.com/repos/Archblox/archblox/releases');
 		if (!response.success || !response.body) {
 			throw new Error(`Failed to fetch version info: ${response.error || 'No response body'}`);
 		}
@@ -85,11 +85,11 @@
 			<AlertDialog.Action
 				on:click={() => {
 					if (isLinux()) {
-						os.open(`https://github.com/AppleBlox/appleblox/releases/tag/${updateVersion}`);
+						os.open(`https://github.com/Archblox/archblox/releases/tag/${updateVersion}`);
 						return;
 					}
 					os.open(
-						`https://github.com/AppleBlox/appleblox/releases/download/${updateVersion}/AppleBlox-${updateVersion}_${getArch()}.pkg`
+						`https://github.com/Archblox/archblox/releases/download/${updateVersion}/Archblox-${updateVersion}_${getArch()}.pkg`
 					);
 				}}>{isLinux() ? 'Open Release' : 'Install'}</AlertDialog.Action
 			>

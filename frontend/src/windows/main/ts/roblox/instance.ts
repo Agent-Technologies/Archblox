@@ -261,7 +261,7 @@ export class RobloxInstance {
 				Logger.error("Couldn't start logs watcher:", err);
 				new Notification({
 					title: 'Unable to start Roblox',
-					content: 'AppleBlox was unable to monitor your logs due to an error. Roblox has been closed.',
+					content: 'Archblox was unable to monitor your logs due to an error. Roblox has been closed.',
 					sound: 'hero',
 				}).show();
 				this.emit('exit');
