@@ -5,8 +5,7 @@ AppleBlox can run on Linux as a Neutralino + Svelte desktop app. On Linux, Apple
 ## Requirements
 
 - Linux x86_64 (tested on Arch Linux)
-- [Flatpak](https://flatpak.org/)
-- [Sober](https://flathub.org/apps/org.vinegarhq.Sober): `org.vinegarhq.Sober`
+- [Sober](https://flathub.org/apps/org.vinegarhq.Sober): `org.vinegarhq.Sober` (Flatpak)
 - WebKitGTK/GTK libraries required by Neutralino (distro package names vary)
 - Optional: `libsecret`/Secret Service provider for keyring cookie storage
 - Optional: `notify-send` (`libnotify`) for desktop notifications
@@ -18,6 +17,23 @@ flatpak install flathub org.vinegarhq.Sober
 ```
 
 Log into Roblox inside Sober once before using AppleBlox account sync features.
+
+## Install (Homebrew)
+
+```bash
+brew tap Agent-Technologies/archblox
+brew install archblox
+```
+
+Run:
+
+```bash
+appleblox
+# or
+archblox
+```
+
+Tap repo: https://github.com/Agent-Technologies/homebrew-archblox
 
 ## Build (Linux)
 
@@ -52,7 +68,7 @@ makepkg -f --nodeps
 
 Install the resulting package with `pacman -U`.
 
-## Flatpak
+## Flatpak (alternative)
 
 A Flatpak manifest is provided at `packaging/flatpak/org.origaming.AppleBlox.yml`.
 

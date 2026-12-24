@@ -30,6 +30,12 @@ Well... maybe?
 
 Arch Linux is the only distro we're actually targeting. If u have Flatpak installed, it MIGHT work on ur distro.
 
+Homebrew (Linux) install:
+```bash
+brew tap Agent-Technologies/archblox
+brew install archblox
+```
+
 Emphasis on MIGHT.
 
 
